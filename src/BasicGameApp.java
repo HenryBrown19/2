@@ -40,12 +40,14 @@ public class BasicGameApp implements Runnable {
     public BufferStrategy bufferStrategy;
     public Image astroPic;
     public Image backgroundpic;
+    public Image asteroidPic;
 
     //Declare the objects used in the program
     //These are things that are made up of more than one variable type
     public Astronaut astro2;
     public Astronaut astro;
     public Astronaut astro3;
+    public Asteriod asteroid1;
 
     // Main method definition
     // This is the code that runs first and automatically
@@ -67,12 +69,15 @@ public class BasicGameApp implements Runnable {
         //create (construct) the objects needed for the game and load up
         astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
         backgroundpic = Toolkit.getDefaultToolkit().getImage(".jpg"); //load the picture
+        asteroidPic = Toolkit.getDefaultToolkit().getImage( "asteroid.jpg");
 
         astro = new Astronaut(10, 100);
         astro2 = new Astronaut(300, 10);
+
         System.out.println(astro2.dx);
         astro.dx = 25;
         astro2.dy = randomNumber;
+        asteroid1 = new Asteriod(300, 78);
 
         // create astro 3
         astro3 = new Astronaut(10, 10);
@@ -81,6 +86,8 @@ public class BasicGameApp implements Runnable {
         astro3.dx = (int) (Math.random() * 10) + 1;
         astro3.dy = (int) (Math.random() * 10) + 1;
 
+asteroid1.xpos = 200;
+asteroid1.ypos = 200;
 
         //  public Astronaut
 
@@ -113,6 +120,7 @@ public class BasicGameApp implements Runnable {
         astro.move();
         astro2.move();
         astro3.move();
+        asteroid1.move();
 
         chrashing();
 
@@ -202,7 +210,11 @@ public class BasicGameApp implements Runnable {
 
 		g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
         g.drawImage(astroPic, astro2.xpos, astro2.ypos, astro2.width, astro2.height, null);
+        g.drawImage(astroPic, asteroid1.xpos, asteroid1.ypos, asteroid1.width, asteroid1.height, null);
+        g.drawImage(asteroidPic, asteroid1.xpos, asteroid1.ypos, asteroid1.width, asteroid1.height, null);
+
         g.drawImage(astroPic, astro3.xpos, astro3.ypos, astro3.width, astro3.height, null);
+
 
         // end coding here
 		g.dispose();
